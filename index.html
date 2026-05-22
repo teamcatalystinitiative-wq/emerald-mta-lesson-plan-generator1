@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emerald AI Lesson Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef5f2;
+      margin: 0;
+      padding: 0;
+      color: #1f2937;
+    }
+
+    header {
+      background: linear-gradient(135deg, #047857, #1e3a8a);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #047857;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #065f46;
+    }
+
+    .copy-btn {
+      background: #1e3a8a;
+    }
+
+    .copy-btn:hover {
+      background: #172554;
+    }
+
+    pre {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 20px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      min-height: 600px;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    @media(max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Emerald AI Lesson Generator</h1>
+    <p>Modern Teaching Approach Lesson Plan Builder</p>
+  </header>
+  <div class="card" style="max-width:1100px; margin:20px auto;">
+  <h2>Supported Topic Guide</h2>
+  <p>Type your topic using any of these formats:</p>
+
+  <strong>Grammar:</strong>
+  <p>Grammar: Concord, Grammar: Tenses, Grammar: Modals, Grammar: Active and Passive Voice, Grammar: Sentence Types, Grammar: Noun Clauses, Grammar: Finite and Non-Finite Verbs, Grammar: Adjectival Clause</p>
+
+  <strong>Vocabulary:</strong>
+  <p>Vocabulary: Synonyms, Vocabulary: Words Commonly Misspelt, Vocabulary: Foreign Elements in English Language, Vocabulary: Words Associated with Stock Exchange</p>
+
+  <strong>Oral English:</strong>
+  <p>Oral English: English Consonant Sounds, Oral English: Monophthongs, Oral English: Diphthongs, Oral English: Stress Pattern, Oral English: Polysyllabic Words</p>
+
+  <strong>Writing:</strong>
+  <p>Speech Writing, Article Writing, Argumentative Essay, Expository Essay, Narrative Essay, Summary Writing</p>
+
+  <strong>Comprehension:</strong>
+  <p>Reading Comprehension: Writer's Purpose, Reading Comprehension: Main Idea</p>
+</div>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Lesson Details</h2>
+
+      <label>Subject</label>
+      <input type="text" id="subject" value="English Language">
+
+      <label>Topic</label>
+      <input type="text" id="topic" value="Foreign Elements in English Language">
+
+      <label>Class</label>
+      <input type="text" id="classLevel" value="SS 1">
+
+      <label>Date</label>
+      <input type="text" id="date" value="25th May, 2026">
+
+      <label>Time</label>
+      <input type="text" id="time" value="11:10am - 11:50am">
+
+      <label>Duration</label>
+      <input type="text" id="duration" value="40 minutes">
+
+      <label>Instructional Resources</label>
+      <textarea id="resources">Whiteboard, marker, flashcards, dictionary, chart showing borrowed words, English textbook</textarea>
+
+      <button onclick="generateLesson()">Generate Lesson Plan</button>
+    </div>
+
+    <div class="card">
+      <h2>Copy-Ready Lesson Plan</h2>
+      <button class="copy-btn" onclick="copyLesson()">Copy Lesson Plan</button>
+      <button class="copy-btn" onclick="clearOutput()">Clear Output</button>
+      <pre id="output">Your lesson plan will appear here...</pre>
+    </div>
+
+  </div>
+
+ <footer>
+  Emerald Digital Academy | Created by Jacinta Ewuzie (#Jaycee) | Learn. Create. Transform.
+</footer>
+
+<script>
+function generateLesson() {
+  const subject = document.getElementById("subject").value;
+  const topic = document.getElementById("topic").value;
+  const classLevel = document.getElementById("classLevel").value;
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+  const duration = document.getElementById("duration").value;
+ let resources = "";
+
+const lowerTopic = topic.toLowerCase();
+
+if (lowerTopic.includes("vocabulary")) {
+
+resources = "Whiteboard, marker, flashcards, dictionary, advertisement samples, product labels, chart showing advertising words, role-play cards";
+
+}
+
+else if (lowerTopic.includes("oral")) {
+
+resources = "Whiteboard, marker, phonetic chart, audio clips, speaker, flashcards, pronunciation drill cards";
+
+}
+
+else if (
+lowerTopic.includes("essay") ||
+lowerTopic.includes("composition")
+) {
+
+resources = "Whiteboard, marker, sample essays, outline chart, paragraph strips, writing guide";
+
+}
+else {
+
+resources = "Whiteboard, marker, textbook, charts, flashcards";
+
+}
+
+ let objectives = "";
+let evaluation = "";
+let assignment = "";
+let references = "";
+let priorIdeas = "";
+let exploration = "";
+let discussion = "";
+let application = "";
+let priorStudents = "";
+let explorationStudents = "";
+let discussionStudents = "";
+let applicationStudents = "";
+let rules = "";
+
+
+// VOCABULARY TOPICS
+
+if (lowerTopic.includes("vocabulary")) {
+    
+objectives = `
+1. identify vocabulary items related to the topic.
+2. explain the meanings of selected vocabulary items.
+3. classify words according to their usage.
+4. use vocabulary items correctly in sentences.
+5. construct meaningful expressions using appropriate vocabulary.
+`;
+priorIdeas = `
+- Displays advertisement posters and product labels.
+- Asks students to identify persuasive words used in advertisements.
+- Guides students to recall familiar advertising expressions.
+`;
+
+exploration = `
+- Explains vocabulary associated with advertising.
+- Displays examples of persuasive and descriptive words.
+- Guides students to identify vocabulary patterns in adverts.
+`;
+
+discussion = `
+- Leads discussion on the effectiveness of advertising vocabulary.
+- Guides students to classify persuasive and informative expressions.
+- Corrects inappropriate word usage.
+`;
+
+application = `
+- Gives students vocabulary exercises based on advertising.
+- Guides students to construct advertising slogans.
+- Supervises pair and individual activities.
+`;
+priorStudents = `
+- Observe the advertisement posters and product labels.
+- Identify persuasive words used in the samples.
+- Mention familiar advertising expressions they know.
+`;
+
+explorationStudents = `
+- Read selected advertising words aloud.
+- Identify meanings and usage of selected vocabulary items.
+- Work in groups to classify advertising words.
+`;
+
+discussionStudents = `
+- Discuss the effect of persuasive words in advertisements.
+- Give examples of advertising expressions.
+- Respond to questions from the teacher and classmates.
+`;
+
+applicationStudents = `
+- Complete vocabulary exercises.
+- Construct short advertising slogans.
+- Use selected advertising words in sentences.
+`;
+
+evaluation = `
+1. Identify four vocabulary items related to the lesson.
+2. Explain the meanings of two selected words.
+3. Use two vocabulary items correctly in sentences.
+4. Classify persuasive and informative expressions.
+5. Construct one original advertising slogan.
+`;
+
+assignment = `
+Write ten vocabulary items related to the topic and use five in sentences.
+`;
+references = `
+1. Oxford Advanced Learner's Dictionary.
+2. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("synonym") ||
+lowerTopic.includes("synonyms")
+) {
+
+resources = "Whiteboard, marker, dictionary, thesaurus, word cards, sentence strips, vocabulary chart";
+
+objectives = `
+1. identify synonyms of selected words.
+2. explain the meanings of selected words in context.
+3. differentiate between close synonyms according to usage.
+4. replace words in sentences with suitable synonyms.
+5. construct sentences using appropriate synonyms correctly.
+`;
+
+priorIdeas = `
+- Writes selected words on the board.
+- Asks students to suggest other words with similar meanings.
+- Guides students to recall words they use in place of common expressions.
+`;
+
+priorStudents = `
+- Read the words aloud.
+- Suggest words with similar meanings.
+- Share previous knowledge of related vocabulary.
+`;
+
+exploration = `
+- Explains that synonyms are words with similar meanings.
+- Presents examples such as happy/glad, big/large, begin/start.
+- Guides students to observe how synonyms may differ slightly in usage.
+`;
+
+explorationStudents = `
+- Observe the word pairs carefully.
+- Identify similarities in meaning.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on the importance of synonyms in speaking and writing.
+- Guides students to choose suitable synonyms based on context.
+- Corrects wrong synonym choices.
+`;
+
+discussionStudents = `
+- Participate in word substitution activities.
+- Explain why selected synonyms fit or do not fit a sentence.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students synonym-matching exercises.
+- Guides students to replace repeated words with suitable synonyms.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Match words with their synonyms.
+- Replace words in sentences with suitable synonyms.
+- Construct original sentences using selected synonyms.
+`;
+
+evaluation = `
+1. Identify the synonym of a selected word.
+2. Replace a word in a sentence with a suitable synonym.
+3. Explain the meaning of two selected words.
+4. Differentiate between two close synonyms in context.
+5. Construct two sentences using appropriate synonyms.
+`;
+
+assignment = `
+Write twenty words and provide suitable synonyms for each. Use five of the synonyms in sentences.
+`;
+
+references = `
+1. Oxford Advanced Learner's Dictionary.
+2. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("misspelt") ||
+lowerTopic.includes("misspelled") ||
+lowerTopic.includes("commonly misspelt") ||
+lowerTopic.includes("commonly misspelled")
+) {
+
+resources = "Whiteboard, marker, dictionary, spelling chart, word cards, sentence strips, spelling drill cards";
+
+objectives = `
+1. identify commonly misspelt words.
+2. spell selected words correctly.
+3. differentiate between correct and incorrect spellings.
+4. use commonly misspelt words correctly in sentences.
+5. construct a personal spelling list for continuous practice.
+`;
+
+priorIdeas = `
+- Writes pairs of correctly and incorrectly spelt words on the board.
+- Asks students to identify the correct spellings.
+- Guides students to recall words they often find difficult to spell.
+`;
+
+priorStudents = `
+- Read the word pairs carefully.
+- Identify correct and incorrect spellings.
+- Mention words they usually misspell.
+`;
+
+exploration = `
+- Explains why some English words are commonly misspelt.
+- Presents examples such as necessary, accommodation, pronunciation, separate and environment.
+- Guides students to observe letter patterns and silent letters.
+`;
+
+explorationStudents = `
+- Observe the spellings carefully.
+- Identify difficult letter patterns.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on common spelling errors.
+- Guides students to develop spelling memory strategies.
+- Corrects wrong spellings and pronunciation-related mistakes.
+`;
+
+discussionStudents = `
+- Participate in spelling correction activities.
+- Explain why selected spellings are wrong.
+- Give additional examples of commonly misspelt words.
+`;
+
+application = `
+- Gives students spelling correction exercises.
+- Guides students to use selected words in sentences.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Correct misspelt words.
+- Use selected words in sentences.
+- Create a short personal spelling list.
+`;
+
+evaluation = `
+1. Identify the correct spelling of selected words.
+2. Correct five misspelt words.
+3. Use two commonly misspelt words in sentences.
+4. Differentiate between correct and incorrect spellings.
+5. Write five words that require further spelling practice.
+`;
+
+assignment = `
+Write twenty commonly misspelt words, spell them correctly and use ten in sentences.
+`;
+
+references = `
+1. Oxford Advanced Learner's Dictionary.
+2. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("foreign element") ||
+lowerTopic.includes("foreign elements")
+) {
+
+resources = "Whiteboard, marker, dictionary, word cards, chart showing borrowed words, flashcards, English textbook";
+
+objectives = `
+1. identify foreign elements used in English Language.
+2. explain the meanings of selected borrowed words.
+3. classify borrowed words according to their languages of origin.
+4. use selected foreign expressions correctly in sentences.
+5. construct a list of borrowed words commonly used in English.
+`;
+
+priorIdeas = `
+- Writes words such as chauffeur, kindergarten, pizza, karaoke and bazaar on the board.
+- Asks students to state whether the words originally belong to English.
+- Guides students to recall foreign words used in everyday English.
+`;
+
+priorStudents = `
+- Read the words aloud.
+- Identify familiar borrowed words.
+- Mention other foreign expressions they know.
+`;
+
+exploration = `
+- Explains that English borrows words from many languages.
+- Presents examples from French, German, Italian, Arabic, Japanese and Latin.
+- Guides students to identify meanings and origins of selected words.
+`;
+
+explorationStudents = `
+- Observe the borrowed words carefully.
+- Identify their meanings and languages of origin.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on why English borrows words from other languages.
+- Guides students to relate borrowing to trade, culture, religion, technology and education.
+- Corrects wrong pronunciation and usage of selected words.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain reasons for language borrowing.
+- Give examples of borrowed words used in English.
+`;
+
+application = `
+- Gives students borrowed-word classification exercises.
+- Guides students to use selected foreign expressions in sentences.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Classify borrowed words according to origin.
+- Use selected foreign words in sentences.
+- Complete the vocabulary activity.
+`;
+
+evaluation = `
+1. Identify two foreign elements used in English Language.
+2. State the language of origin of two borrowed words.
+3. Explain the meaning of one selected foreign expression.
+4. Use one borrowed word correctly in a sentence.
+5. Give one reason English borrows words from other languages.
+`;
+
+assignment = `
+Write ten foreign words used in English Language. State their meanings and languages of origin.
+`;
+
+references = `
+1. Oxford Advanced Learner's Dictionary.
+2. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("stock exchange") ||
+lowerTopic.includes("shares") ||
+lowerTopic.includes("stock market")
+) {
+
+resources = "Whiteboard, marker, financial newspaper, stock market chart, flashcards, vocabulary cards, dictionary";
+
+objectives = `
+1. identify words associated with stock exchange activities.
+2. explain the meanings of selected stock exchange terms.
+3. differentiate between related financial vocabulary items.
+4. use stock exchange vocabulary correctly in sentences.
+5. construct meaningful expressions using stock exchange terms.
+`;
+
+priorIdeas = `
+- Displays financial newspaper headlines and stock market terms.
+- Asks students to identify familiar financial expressions.
+- Guides students to recall words heard in business news.
+`;
+
+priorStudents = `
+- Observe the displayed financial terms.
+- Mention familiar business expressions.
+- Share previous knowledge about stock exchange vocabulary.
+`;
+
+exploration = `
+- Explains words associated with stock exchange activities.
+- Presents terms such as shares, dividends, brokers, investors, securities, bonds and portfolio.
+- Guides students to identify the meanings and uses of selected terms.
+`;
+
+explorationStudents = `
+- Observe the vocabulary items carefully.
+- Identify meanings of selected financial terms.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on the importance of stock exchange vocabulary in business communication.
+- Guides students to differentiate between selected financial terms.
+- Corrects wrong usage of stock exchange expressions.
+`;
+
+discussionStudents = `
+- Participate in vocabulary discussion.
+- Explain meanings of selected financial terms.
+- Give additional examples related to business and finance.
+`;
+
+application = `
+- Gives students stock exchange vocabulary exercises.
+- Guides students to use selected financial terms in sentences.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete vocabulary exercises.
+- Use stock exchange words in sentences.
+- Match terms with their meanings.
+`;
+
+evaluation = `
+1. Identify four words associated with stock exchange.
+2. Explain the meanings of two selected financial terms.
+3. Differentiate between shares and bonds.
+4. Use selected stock exchange words in sentences.
+5. Construct one sentence using the word investor.
+`;
+
+assignment = `
+Write twenty words associated with stock exchange and explain the meanings of ten.
+`;
+
+references = `
+1. Oxford Advanced Learner's Dictionary.
+2. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+3. WAEC English Language Syllabus.
+`;
+}
+
+else if (lowerTopic.includes("grammar")) {
+    if (lowerTopic.includes("concord")) {
+
+resources = "Whiteboard, marker, sentence strips, grammar chart, textbook, concord drill cards";
+
+objectives = `
+1. identify concord errors in sentences.
+2. explain the rules guiding subject-verb agreement.
+3. differentiate between correct and incorrect concord patterns.
+4. apply concord rules correctly in sentences.
+5. construct sentences that show correct agreement between subject and verb.
+`;
+
+priorIdeas = `
+- Writes sentences showing correct and faulty concord on the board.
+- Asks students to identify which sentences sound incorrect.
+- Guides students to recall previous grammar rules on agreement.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify faulty concord expressions.
+- Share previous knowledge about subject-verb agreement.
+`;
+
+exploration = `
+- Explains the meaning of concord.
+- Demonstrates rules guiding subject-verb agreement.
+- Presents examples involving singular and plural subjects.
+`;
+
+explorationStudents = `
+- Observe sentence patterns carefully.
+- Identify agreement between subject and verb.
+- Ask questions where necessary.
+`;
+
+discussion = `
+- Leads discussion on common concord errors.
+- Guides students to correct faulty expressions.
+- Summarises important concord rules.
+`;
+
+discussionStudents = `
+- Participate in correcting faulty sentences.
+- Explain why certain expressions are wrong.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students concord exercises.
+- Guides students to rewrite faulty sentences correctly.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete concord exercises.
+- Correct faulty expressions.
+- Construct original sentences using correct concord.
+`;
+
+evaluation = `
+1. Identify two concord errors in selected sentences.
+2. Correct the faulty expressions.
+3. Explain one rule of subject-verb agreement.
+4. Construct two sentences showing correct concord.
+5. Differentiate between singular and plural verb usage.
+`;
+
+assignment = `
+Write ten sentences showing correct subject-verb agreement.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. English Grammar by P.O. Olatunbosun.
+3. WAEC English Language Syllabus.
+`;
+}
+}
+else if (lowerTopic.includes("tense")) {
+
+resources = "Whiteboard, marker, tense chart, flashcards, sentence strips, grammar drill cards";
+
+objectives = `
+1. identify different tense forms in sentences.
+2. explain the functions of present, past and future tenses.
+3. differentiate between correct and incorrect tense usage.
+4. apply tense rules correctly in communication.
+5. construct sentences using appropriate tense forms.
+`;
+
+priorIdeas = `
+- Writes sentences in different tense forms on the board.
+- Asks students to identify actions happening in present, past and future time.
+- Guides students to recall previous lessons on verbs.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify the time expressions in the sentences.
+- Mention examples of verbs they already know.
+`;
+
+exploration = `
+- Explains present, past and future tense forms.
+- Demonstrates tense changes in sentences.
+- Presents examples showing correct tense usage.
+`;
+
+explorationStudents = `
+- Observe sentence changes carefully.
+- Identify verbs used in different tenses.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on common tense errors.
+- Guides students to compare tense forms.
+- Summarises important tense rules.
+`;
+
+discussionStudents = `
+- Participate in correcting tense errors.
+- Compare sentence structures.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students tense exercises.
+- Guides students to rewrite sentences correctly.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete tense exercises.
+- Rewrite faulty sentences.
+- Construct original sentences using correct tense forms.
+`;
+
+evaluation = `
+1. Identify verbs used in present tense.
+2. Rewrite selected sentences in past tense.
+3. Differentiate between present and future tense.
+4. Correct tense errors in sentences.
+5. Construct sentences using appropriate tense forms.
+`;
+
+assignment = `
+Write five sentences each in present, past and future tense.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. English Grammar by P.O. Olatunbosun.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (lowerTopic.includes("modal")) {
+
+resources = "Whiteboard, marker, modal verb chart, flashcards, sentence strips, grammar drill cards";
+
+objectives = `
+1. identify modal auxiliary verbs in sentences.
+2. explain the functions of modal verbs in communication.
+3. differentiate between modals expressing ability, permission, obligation and possibility.
+4. apply modal verbs correctly in sentences.
+5. construct meaningful sentences using appropriate modal auxiliaries.
+`;
+
+priorIdeas = `
+- Writes sentences containing modal verbs on the board.
+- Asks students to identify helping verbs in the sentences.
+- Guides students to recall previous lessons on verbs.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify modal verbs in the examples.
+- Share previous knowledge about helping verbs.
+`;
+
+exploration = `
+- Explains the meaning and functions of modal auxiliary verbs.
+- Demonstrates the use of can, could, may, might, should, must and will.
+- Presents examples showing different modal functions.
+`;
+
+explorationStudents = `
+- Observe the sentence patterns carefully.
+- Identify the modal verbs used.
+- Ask questions where necessary.
+`;
+
+discussion = `
+- Leads discussion on the uses of modals in communication.
+- Guides students to differentiate between obligation, permission and possibility.
+- Corrects wrong modal usage.
+`;
+
+discussionStudents = `
+- Participate in sentence analysis.
+- Explain the meanings of selected modal verbs.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students modal verb exercises.
+- Guides students to complete sentences using suitable modals.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete modal verb exercises.
+- Construct original sentences using modals.
+- Correct faulty modal expressions.
+`;
+
+evaluation = `
+1. Identify modal verbs in selected sentences.
+2. Explain the functions of two modal verbs.
+3. Differentiate between permission and obligation modals.
+4. Complete sentences using suitable modal auxiliaries.
+5. Construct sentences using can, should and must.
+`;
+
+assignment = `
+Write ten sentences using different modal auxiliary verbs correctly.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. English Grammar by P.O. Olatunbosun.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("active") ||
+lowerTopic.includes("passive")
+) {
+
+resources = "Whiteboard, marker, sentence strips, grammar chart, flashcards, transformation drill cards";
+
+objectives = `
+1. identify active and passive voice structures in sentences.
+2. explain the differences between active and passive voice.
+3. differentiate between correct and incorrect voice transformations.
+4. transform sentences from active to passive voice correctly.
+5. construct sentences using active and passive voice appropriately.
+`;
+
+priorIdeas = `
+- Writes active and passive sentences on the board.
+- Asks students to identify differences between the sentence structures.
+- Guides students to recall previous lessons on verbs and objects.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify subjects and objects in the sentences.
+- Mention observable differences between the structures.
+`;
+
+exploration = `
+- Explains the meaning of active and passive voice.
+- Demonstrates how sentences change from active to passive form.
+- Presents examples involving different tense forms.
+`;
+
+explorationStudents = `
+- Observe sentence transformations carefully.
+- Identify the position of subjects and objects.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on the uses of active and passive voice.
+- Guides students to identify common transformation errors.
+- Summarises important transformation rules.
+`;
+
+discussionStudents = `
+- Participate in sentence transformation activities.
+- Correct faulty passive constructions.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students transformation exercises.
+- Guides students to change sentences from active to passive voice.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete transformation exercises.
+- Rewrite active sentences in passive form.
+- Construct original active and passive sentences.
+`;
+
+evaluation = `
+1. Identify active and passive voice structures in selected sentences.
+2. Transform active sentences into passive voice.
+3. Differentiate between active and passive constructions.
+4. Correct faulty passive expressions.
+5. Construct sentences in both active and passive voice.
+`;
+
+assignment = `
+Write five active sentences and transform them into passive voice correctly.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. English Grammar by P.O. Olatunbosun.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("sentence type") ||
+lowerTopic.includes("sentence types")
+) {
+
+resources = "Whiteboard, marker, sentence strips, clause chart, grammar chart, flashcards, sentence classification cards";
+
+objectives = `
+1. identify simple, compound, complex and compound-complex sentences.
+2. explain the structural features of each sentence type.
+3. differentiate between independent and dependent clauses.
+4. classify sentences according to their structures.
+5. construct simple, compound, complex and compound-complex sentences correctly.
+`;
+
+priorIdeas = `
+- Writes selected sentences on the board.
+- Asks students to identify the number of ideas in each sentence.
+- Guides students to recall previous knowledge of subjects, predicates and clauses.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify subjects, verbs and clauses.
+- Share previous knowledge about sentence structure.
+`;
+
+exploration= `
+- Presents different sentence examples without naming their types.
+- Guides students to count the number of clauses in each sentence.
+- Asks students to identify independent and dependent clauses.
+- Guides students to group sentences according to similarities in structure.
+- Uses students’ observations to introduce simple, compound, complex and compound-complex sentences.
+`;
+explorationStudents = `
+- Observe the sentence examples carefully.
+- Identify independent and dependent clauses.
+- Work in groups to classify the sentences.
+- Compare sentence structures with classmates.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on how clauses determine sentence structure.
+- Guides students to classify selected sentences.
+- Corrects wrong classification and clause identification errors.
+`;
+
+discussionStudents = `
+- Participate in sentence classification.
+- Explain the reason for each classification.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students sentence classification exercises.
+- Guides students to construct examples of each sentence type.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Classify given sentences.
+- Construct simple, compound, complex and compound-complex sentences.
+- Correct wrongly classified sentence examples.
+`;
+
+evaluation = `
+1. Identify one simple sentence from a given list.
+2. Differentiate between an independent clause and a dependent clause.
+3. Classify selected sentences according to structure.
+4. Construct one complex sentence.
+5. Construct one compound-complex sentence.
+`;
+
+assignment = `
+Write five examples each of simple, compound, complex and compound-complex sentences.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. English Grammar by P.O. Olatunbosun.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("noun clause") ||
+lowerTopic.includes("noun clauses")
+) {
+
+resources = "Whiteboard, marker, sentence strips, clause chart, grammar chart, textbook, flashcards";
+
+objectives = `
+1. identify noun clauses in sentences.
+2. explain the functions of noun clauses in sentences.
+3. differentiate noun clauses from other subordinate clauses.
+4. classify noun clauses according to their grammatical functions.
+5. construct sentences containing noun clauses correctly.
+`;
+
+priorIdeas = `
+- Writes sentences containing noun clauses on the board.
+- Asks students to identify the part of each sentence that acts like a noun.
+- Guides students to recall previous lessons on nouns and clauses.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify noun-like groups of words.
+- Share previous knowledge about nouns and clauses.
+`;
+
+exploration = `
+- Explains the meaning of noun clauses.
+- Demonstrates how noun clauses function as subject, object and complement.
+- Presents examples introduced by words such as that, what, whether, if and whoever.
+`;
+
+explorationStudents = `
+- Observe the sentence examples carefully.
+- Identify noun clauses in the examples.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on the functions of noun clauses.
+- Guides students to classify noun clauses according to their roles.
+- Corrects wrong clause identification.
+`;
+
+discussionStudents = `
+- Participate in clause identification.
+- Explain the function of noun clauses in selected sentences.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students noun clause exercises.
+- Guides students to identify and classify noun clauses.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete noun clause exercises.
+- Identify noun clauses in sentences.
+- Construct original sentences containing noun clauses.
+`;
+
+evaluation = `
+1. Identify the noun clause in a given sentence.
+2. State the function of a noun clause in one sentence.
+3. Differentiate a noun clause from a phrase.
+4. Classify noun clauses as subject, object or complement.
+5. Construct two sentences containing noun clauses.
+`;
+
+assignment = `
+Write ten sentences containing noun clauses and state the function of each noun clause.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. A University Grammar of English by Randolph Quirk and Sidney Greenbaum.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("adjectival clause") ||
+lowerTopic.includes("adjective clause") ||
+lowerTopic.includes("relative clause")
+) {
+
+resources = "Whiteboard, marker, sentence strips, clause chart, grammar chart, textbook, flashcards";
+
+objectives = `
+1. identify adjectival clauses in sentences.
+2. explain the functions of adjectival clauses in sentences.
+3. differentiate adjectival clauses from noun clauses.
+4. classify adjectival clauses according to the nouns they modify.
+5. construct sentences containing adjectival clauses correctly.
+`;
+
+priorIdeas = `
+- Writes sentences containing adjectival clauses on the board.
+- Asks students to identify the words being described.
+- Guides students to recall previous lessons on adjectives and clauses.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify nouns being described.
+- Share previous knowledge about adjectives and clauses.
+`;
+
+exploration = `
+- Explains that adjectival clauses describe or modify nouns.
+- Demonstrates adjectival clauses introduced by who, whom, whose, which and that.
+- Presents examples showing how adjectival clauses give more information about nouns.
+`;
+
+explorationStudents = `
+- Observe the sentence examples carefully.
+- Identify the nouns modified by the adjectival clauses.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on the functions of adjectival clauses.
+- Guides students to identify relative pronouns.
+- Corrects wrong clause identification.
+`;
+
+discussionStudents = `
+- Participate in clause identification.
+- Explain the function of adjectival clauses in selected sentences.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students adjectival clause exercises.
+- Guides students to identify the clause and the noun it modifies.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete adjectival clause exercises.
+- Identify adjectival clauses in sentences.
+- Construct original sentences containing adjectival clauses.
+`;
+
+evaluation = `
+1. Identify the adjectival clause in a given sentence.
+2. State the noun modified by an adjectival clause.
+3. Differentiate an adjectival clause from a noun clause.
+4. Identify the relative pronoun used in a sentence.
+5. Construct two sentences containing adjectival clauses.
+`;
+
+assignment = `
+Write ten sentences containing adjectival clauses and underline the nouns they modify.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. A University Grammar of English by Randolph Quirk and Sidney Greenbaum.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("finite") ||
+lowerTopic.includes("non-finite") ||
+lowerTopic.includes("non finite")
+) {
+
+resources = "Whiteboard, marker, sentence strips, verb chart, grammar chart, textbook, flashcards";
+
+objectives = `
+1. identify finite and non-finite verbs in sentences.
+2. explain the difference between finite and non-finite verbs.
+3. differentiate verbs that show tense from verbs that do not show tense.
+4. classify selected verbs as finite or non-finite.
+5. construct sentences using finite and non-finite verbs correctly.
+`;
+
+priorIdeas = `
+- Writes sentences containing different verb forms on the board.
+- Asks students to identify the verbs in each sentence.
+- Guides students to recall previous lessons on verbs and tense.
+`;
+
+priorStudents = `
+- Read the sentences aloud.
+- Identify verbs in the sentences.
+- Share previous knowledge about verb forms.
+`;
+
+exploration = `
+- Explains that finite verbs show tense and agree with the subject.
+- Explains that non-finite verbs do not show tense by themselves.
+- Presents examples of infinitives, gerunds and participles.
+`;
+
+explorationStudents = `
+- Observe the verb forms carefully.
+- Identify verbs that show tense.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on the differences between finite and non-finite verbs.
+- Guides students to classify selected verbs.
+- Corrects wrong identification of verb forms.
+`;
+
+discussionStudents = `
+- Participate in verb classification.
+- Explain why selected verbs are finite or non-finite.
+- Give additional examples orally.
+`;
+
+application = `
+- Gives students verb classification exercises.
+- Guides students to identify finite and non-finite verbs.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Complete the verb exercises.
+- Classify verbs as finite or non-finite.
+- Construct sentences using both verb types.
+`;
+
+evaluation = `
+1. Identify the finite verb in a given sentence.
+2. Identify one non-finite verb in a sentence.
+3. Differentiate between finite and non-finite verbs.
+4. Classify selected verbs as finite or non-finite.
+5. Construct two sentences containing non-finite verbs.
+`;
+
+assignment = `
+Write ten sentences. Underline the finite verbs and circle the non-finite verbs.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. A University Grammar of English by Randolph Quirk and Sidney Greenbaum.
+3. WAEC English Language Syllabus.
+`;
+}
+
+// ORAL ENGLISH TOPICS
+
+else if (lowerTopic.includes("oral")) {
+
+objectives = `
+1. identify relevant speech sounds in the lesson.
+2. pronounce selected expressions correctly.
+3. differentiate between contrasting sounds.
+4. apply stress and intonation patterns appropriately.
+5. produce correct oral responses during drills.
+`;
+
+evaluation = `
+1. Pronounce selected words correctly.
+2. Differentiate between two contrasting sounds.
+3. Identify stressed syllables in selected words.
+4. Produce correct intonation patterns.
+5. Read short sentences aloud correctly.
+`;
+
+assignment = `
+Practise ten words from the lesson and transcribe five using IPA symbols.
+`;
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("consonant") ||
+lowerTopic.includes("consonant sounds")
+) {
+
+resources = "Whiteboard, marker, phonetic chart, consonant sound chart, flashcards, mirror, audio clips, speaker, pronunciation drill cards";
+
+objectives = `
+1. identify English consonant sounds.
+2. pronounce selected consonant sounds correctly.
+3. differentiate between voiced and voiceless consonant sounds.
+4. classify consonant sounds according to place and manner of articulation.
+5. produce words containing selected consonant sounds accurately.
+`;
+
+priorIdeas = `
+- Writes selected words containing consonant sounds on the board.
+- Asks students to pronounce the words aloud.
+- Guides students to observe how the sounds are produced in the mouth.
+`;
+
+priorStudents = `
+- Pronounce the selected words.
+- Identify familiar consonant sounds.
+- Observe mouth movement during pronunciation.
+`;
+
+exploration = `
+- Explains English consonant sounds using the phonetic chart.
+- Presents the following guidelines:
+  1. Consonant sounds are produced with some obstruction of airflow.
+  2. Voiced consonants involve vibration of the vocal cords.
+  3. Voiceless consonants are produced without vibration of the vocal cords.
+  4. Consonant sounds are classified according to place and manner of articulation.
+- Demonstrates voiced and voiceless consonants.
+- Guides students to identify place and manner of articulation.
+`;
+
+explorationStudents = `
+- Observe the teacher’s mouth movement during pronunciation.
+- Pronounce selected consonant sounds in pairs.
+- Place their fingers on the throat to identify vibration in voiced consonants.
+- Compare voiced and voiceless consonant sounds.
+- Identify place and manner of articulation from guided examples.
+`;
+
+discussion = `
+- Leads discussion on difficult consonant sounds.
+- Guides students to compare similar sounds such as /p/ and /b/, /t/ and /d/, /s/ and /z/.
+- Corrects wrong pronunciation.
+`;
+
+discussionStudents = `
+- Participate in sound comparison drills.
+- Explain differences between selected sounds.
+- Practise pronunciation with classmates.
+`;
+
+application = `
+- Conducts consonant sound drills.
+- Guides students to pronounce words containing selected consonants.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Practise consonant sounds aloud.
+- Pronounce words containing selected sounds.
+- Complete oral pronunciation drills.
+`;
+
+evaluation = `
+1. Identify five English consonant sounds.
+2. Pronounce selected consonant sounds correctly.
+3. Differentiate between voiced and voiceless consonants.
+4. Classify two consonant sounds according to place of articulation.
+5. Produce words containing /p/, /b/, /t/, /d/ and /s/.
+`;
+
+assignment = `
+Write twenty words containing different English consonant sounds and transcribe ten of them using IPA symbols.
+`;
+
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("vowel") ||
+lowerTopic.includes("monophthong") ||
+lowerTopic.includes("monophthongs")
+) {
+
+resources = "Whiteboard, marker, vowel chart, phonetic chart, flashcards, mirror, audio clips, speaker, pronunciation drill cards";
+
+objectives = `
+1. identify English vowel sounds classified as monophthongs.
+2. pronounce selected monophthongs correctly.
+3. differentiate between short and long vowel sounds.
+4. classify monophthongs according to tongue position and lip shape.
+5. produce words containing selected vowel sounds accurately.
+`;
+
+priorIdeas = `
+- Writes selected words containing vowel sounds on the board.
+- Asks students to pronounce the words aloud.
+- Guides students to observe the vowel sounds in the words.
+`;
+
+priorStudents = `
+- Pronounce the selected words.
+- Identify familiar vowel sounds.
+- Observe mouth and lip movement during pronunciation.
+`;
+
+exploration = `
+- Explains that monophthongs are pure vowel sounds.
+- Demonstrates short and long vowel sounds using the phonetic chart.
+- Guides students to identify examples such as /iː/, /ɪ/, /e/, /æ/, /ɑː/, /ɒ/, /ɔː/, /ʊ/, /uː/, /ʌ/, /ɜː/ and /ə/.
+`;
+
+explorationStudents = `
+- Pronounce selected words aloud.
+- Observe their mouth and lip positions while pronouncing the words.
+- Work in groups to sort words with similar vowel sounds.
+- Compare short and long vowel sounds from the examples.
+- Report their observations before the teacher gives the formal explanation.
+`;
+
+discussion = `
+- Leads discussion on difficult English vowel sounds.
+- Guides students to compare sounds such as /iː/ and /ɪ/, /æ/ and /ʌ/, /ʊ/ and /uː/.
+- Corrects wrong pronunciation.
+`;
+
+discussionStudents = `
+- Participate in vowel sound comparison drills.
+- Explain differences between selected vowel sounds.
+- Practise pronunciation with classmates.
+`;
+
+application = `
+- Conducts vowel sound drills.
+- Guides students to pronounce words containing selected monophthongs.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Practise vowel sounds aloud.
+- Pronounce words containing selected monophthongs.
+- Complete oral pronunciation drills.
+`;
+
+evaluation = `
+1. Identify five English monophthongs.
+2. Pronounce selected vowel sounds correctly.
+3. Differentiate between /iː/ and /ɪ/.
+4. Classify selected monophthongs as short or long vowels.
+5. Produce words containing /æ/, /ʌ/, /uː/, /ɜː/ and /ə/.
+`;
+
+assignment = `
+Write twenty words containing English monophthongs and transcribe ten of them using IPA symbols.
+`;
+
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("diphthong") ||
+lowerTopic.includes("diphthongs")
+) {
+
+resources = "Whiteboard, marker, diphthong chart, phonetic chart, flashcards, mirror, audio clips, speaker, pronunciation drill cards";
+
+objectives = `
+1. identify English vowel sounds classified as diphthongs.
+2. pronounce selected diphthongs correctly.
+3. differentiate between monophthongs and diphthongs.
+4. classify words according to the diphthong sounds they contain.
+5. produce words containing selected diphthongs accurately.
+`;
+
+priorIdeas = `
+- Writes selected words containing diphthongs on the board.
+- Asks students to pronounce the words aloud.
+- Guides students to observe how the mouth glides from one vowel sound to another.
+`;
+
+priorStudents = `
+- Pronounce the selected words.
+- Identify familiar vowel sounds.
+- Observe mouth movement during pronunciation.
+`;
+
+exploration = `
+- Presents selected words containing diphthongs such as face, time, boy, house and go.
+- Guides students to pronounce the words slowly and carefully.
+- Demonstrates diphthongs such as /eɪ/, /aɪ/, /ɔɪ/, /aʊ/, /əʊ/, /ɪə/, /eə/ and /ʊə/.
+- Guides students to group words with similar vowel movements.
+- Uses students’ observations to introduce diphthongs as gliding vowel sounds.
+`;
+
+explorationStudents = `
+- Pronounce selected words aloud.
+- Observe mouth movement during pronunciation.
+- Work in groups to compare vowel glides in selected words.
+- Group words according to similar diphthong sounds.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on the difference between pure vowels and gliding vowels.
+- Guides students to compare sounds such as /eɪ/ and /aɪ/, /əʊ/ and /aʊ/.
+- Corrects wrong pronunciation.
+`;
+
+discussionStudents = `
+- Participate in diphthong sound drills.
+- Explain differences between selected diphthongs.
+- Practise pronunciation with classmates.
+`;
+
+application = `
+- Conducts diphthong pronunciation drills.
+- Guides students to pronounce words containing selected diphthongs.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Practise diphthongs aloud.
+- Pronounce words containing selected diphthongs.
+- Complete oral pronunciation drills.
+`;
+
+evaluation = `
+1. Identify five English diphthongs.
+2. Pronounce selected diphthongs correctly.
+3. Differentiate between monophthongs and diphthongs.
+4. Classify selected words according to their diphthong sounds.
+5. Produce words containing /eɪ/, /aɪ/, /ɔɪ/, /aʊ/ and /əʊ/.
+`;
+
+assignment = `
+Write twenty words containing English diphthongs and transcribe ten of them using IPA symbols.
+`;
+
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("stress pattern") ||
+lowerTopic.includes("stress patterns") ||
+lowerTopic.includes("word stress")
+) {
+
+resources = "Whiteboard, marker, stress pattern chart, phonetic chart, flashcards, audio clips, speaker, pronunciation drill cards";
+
+objectives = `
+1. identify stress patterns in selected English words.
+2. mark stressed syllables correctly in words.
+3. differentiate between stressed and unstressed syllables.
+4. classify words according to their stress patterns.
+5. pronounce words with appropriate stress placement.
+`;
+rules = `
+1. Many two-syllable nouns and adjectives are stressed on the first syllable, e.g. TAble, HAPpy.
+2. Many two-syllable verbs are stressed on the second syllable, e.g. beGIN, aRRIVE.
+3. The stressed syllable is pronounced louder, longer and clearer.
+4. Wrong stress placement can affect pronunciation and meaning.
+`;
+
+priorIdeas = `
+- Writes selected multisyllabic words on the board.
+- Asks students to pronounce the words aloud.
+- Guides students to identify the syllables they pronounce more strongly.
+`;
+
+priorStudents = `
+- Pronounce selected words aloud.
+- Identify syllables that sound stronger.
+- Share previous knowledge of syllables and pronunciation.
+`;
+
+exploration = `
+- Explains word stress as the extra force placed on a syllable.
+- Presents the following rules:
+  1. Many two-syllable nouns and adjectives are stressed on the first syllable, e.g. TAble, HAPpy.
+  2. Many two-syllable verbs are stressed on the second syllable, e.g. beGIN, aRRIVE.
+  3. The stressed syllable is pronounced louder, longer and clearer.
+  4. Wrong stress placement can affect pronunciation and meaning.
+- Demonstrates the pronunciation of selected words.
+- Guides students to mark stressed syllables correctly.
+`;
+
+explorationStudents = `
+- Listen to the teacher’s explanation.
+- Repeat selected words with correct stress placement.
+- Mark stressed syllables in selected words.
+- Ask questions for clarification.
+`;
+
+discussion = `
+- Leads discussion on how wrong stress affects meaning and pronunciation.
+- Guides students to compare stress patterns in selected words.
+- Corrects wrong stress placement.
+`;
+
+discussionStudents = `
+- Participate in stress pattern drills.
+- Compare stressed and unstressed syllables.
+- Practise pronunciation with classmates.
+`;
+
+application = `
+- Conducts word stress drills.
+- Guides students to pronounce words according to correct stress patterns.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Practise word stress aloud.
+- Mark stress in selected words.
+- Pronounce words with correct stress placement.
+`;
+
+evaluation = `
+1. Identify the stressed syllable in selected words.
+2. Mark stress correctly in five words.
+3. Differentiate between stressed and unstressed syllables.
+4. Classify words according to their stress patterns.
+5. Pronounce selected words with correct stress placement.
+`;
+
+assignment = `
+Write twenty multisyllabic words and mark the stressed syllable in each.
+`;
+
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("two syllable") ||
+lowerTopic.includes("two-syllable")
+) {
+
+resources = "Whiteboard, marker, stress pattern chart, phonetic chart, two-syllable word cards, audio clips, speaker, pronunciation drill cards";
+
+objectives = `
+1. identify two-syllable words stressed on the first syllable.
+2. identify two-syllable words stressed on the second syllable.
+3. differentiate between first-syllable and second-syllable stress patterns.
+4. mark stress correctly in selected two-syllable words.
+5. pronounce two-syllable words with correct stress placement.
+`;
+
+priorIdeas = `
+- Writes two-syllable words such as TAble, TEAcher, aBOUT and beGIN on the board.
+- Asks students to pronounce the words aloud.
+- Guides students to notice which syllable is pronounced more strongly.
+`;
+
+priorStudents = `
+- Pronounce the selected words aloud.
+- Identify the stronger syllable in each word.
+- Share examples of two-syllable words they know.
+`;
+
+exploration = `
+- Explains that some two-syllable words are stressed on the first syllable while others are stressed on the second syllable.
+- Demonstrates examples of first-syllable stress and second-syllable stress.
+- Guides students to mark stress using capital letters or stress marks.
+`;
+
+explorationStudents = `
+- Listen to the teacher’s model pronunciation.
+- Repeat words with correct stress placement.
+- Mark stress in selected two-syllable words.
+`;
+
+discussion = `
+- Leads discussion on how stress position affects pronunciation.
+- Guides students to group words according to first-syllable and second-syllable stress.
+- Corrects wrong stress placement.
+`;
+
+discussionStudents = `
+- Group words according to stress position.
+- Explain why a syllable is stressed.
+- Practise pronunciation with classmates.
+`;
+
+application = `
+- Conducts two-syllable word stress drills.
+- Guides students to pronounce words stressed on the first and second syllables.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Practise two-syllable word stress aloud.
+- Mark the stressed syllables in selected words.
+- Pronounce words with correct stress placement.
+`;
+
+evaluation = `
+1. Identify two words stressed on the first syllable.
+2. Identify two words stressed on the second syllable.
+3. Mark the stressed syllable in selected two-syllable words.
+4. Differentiate between first-syllable and second-syllable stress.
+5. Pronounce selected two-syllable words with correct stress placement.
+`;
+
+assignment = `
+Write ten two-syllable words stressed on the first syllable and ten two-syllable words stressed on the second syllable. Mark the stressed syllables.
+`;
+
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("three syllable") ||
+lowerTopic.includes("three-syllable")
+) {
+
+resources = "Whiteboard, marker, stress pattern chart, phonetic chart, three-syllable word cards, audio clips, speaker, pronunciation drill cards";
+
+objectives = `
+1. identify three-syllable words.
+2. mark stressed syllables correctly in three-syllable words.
+3. differentiate between first, second and third syllable stress patterns.
+4. classify three-syllable words according to stress placement.
+5. pronounce three-syllable words with correct stress patterns.
+`;
+
+priorIdeas = `
+- Writes three-syllable words such as BEAU-ti-ful, im-POR-tant and un-der-STAND on the board.
+- Asks students to pronounce the words aloud.
+- Guides students to identify the syllable pronounced with the greatest force.
+`;
+
+priorStudents = `
+- Pronounce the selected words aloud.
+- Identify the stronger syllable in each word.
+- Mention other three-syllable words they know.
+`;
+
+exploration = `
+- Explains stress placement in three-syllable words.
+- Demonstrates examples stressed on the first, second and third syllables.
+- Guides students to mark stress using capital letters or stress marks.
+`;
+
+explorationStudents = `
+- Listen to the teacher’s model pronunciation.
+- Repeat words with correct stress placement.
+- Mark stressed syllables in selected words.
+`;
+
+discussion = `
+- Leads discussion on how stress position affects pronunciation.
+- Guides students to group three-syllable words according to stress placement.
+- Corrects wrong stress patterns.
+`;
+
+discussionStudents = `
+- Group words according to stress placement.
+- Explain why selected syllables are stressed.
+- Practise pronunciation with classmates.
+`;
+
+application = `
+- Conducts three-syllable word stress drills.
+- Guides students to pronounce words stressed on different syllables.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Practise three-syllable word stress aloud.
+- Mark stressed syllables in selected words.
+- Pronounce words with correct stress placement.
+`;
+
+evaluation = `
+1. Identify three three-syllable words.
+2. Mark the stressed syllable in selected three-syllable words.
+3. Differentiate between first, second and third syllable stress.
+4. Classify selected words according to stress placement.
+5. Pronounce selected three-syllable words correctly.
+`;
+
+assignment = `
+Write twenty three-syllable words and mark the stressed syllable in each.
+`;
+
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("polysyllabic") ||
+lowerTopic.includes("multi syllable") ||
+lowerTopic.includes("multisyllabic")
+) {
+
+resources = "Whiteboard, marker, stress pattern chart, phonetic chart, polysyllabic word cards, audio clips, speaker, pronunciation drill cards";
+
+objectives = `
+1. identify polysyllabic words in English.
+2. mark the stressed syllable in selected polysyllabic words.
+3. differentiate between primary and weak stress in polysyllabic words.
+4. classify polysyllabic words according to stress placement.
+5. pronounce polysyllabic words with correct stress patterns.
+`;
+
+priorIdeas = `
+- Writes polysyllabic words such as examination, communication, responsibility and pronunciation on the board.
+- Asks students to pronounce the words aloud.
+- Guides students to identify the syllable pronounced with the greatest force.
+`;
+
+priorStudents = `
+- Pronounce the selected words aloud.
+- Identify the strongest syllable in each word.
+- Mention other long words they know.
+`;
+
+exploration = `
+- Presents polysyllabic words such as education, communication, classification and purification.
+- Guides students to pronounce the words carefully and clap the syllables.
+- Asks students to identify the syllable pronounced with greater force.
+- Guides students to observe the following stress patterns:
+  1. Many words ending in -tion and -sion receive stress on the syllable before the ending.
+  2. Words ending in -ic often receive stress on the syllable before -ic.
+  3. Stress placement may change pronunciation and rhythm.
+- Uses students’ observations to explain stress placement in polysyllabic words.
+`;
+
+explorationStudents = `
+- Pronounce selected polysyllabic words aloud.
+- Clap or tap the syllables while pronouncing the words.
+- Identify the syllable pronounced with greater force.
+- Work in groups to observe stress patterns in words ending in -tion, -sion and -ic.
+- Compare stress placement in selected words.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on how stress affects pronunciation and meaning.
+- Guides students to group polysyllabic words according to stress placement.
+- Corrects wrong stress patterns.
+`;
+
+discussionStudents = `
+- Group words according to stress placement.
+- Explain why selected syllables are stressed.
+- Practise pronunciation with classmates.
+`;
+
+application = `
+- Conducts polysyllabic word stress drills.
+- Guides students to pronounce long words correctly.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Practise polysyllabic word stress aloud.
+- Mark stressed syllables in selected words.
+- Pronounce long words with correct stress placement.
+`;
+
+evaluation = `
+1. Identify five polysyllabic words.
+2. Mark the stressed syllable in selected polysyllabic words.
+3. Differentiate between primary and weak stress.
+4. Classify selected long words according to stress placement.
+5. Pronounce selected polysyllabic words correctly.
+`;
+
+assignment = `
+Write twenty polysyllabic words and mark the primary stressed syllable in each.
+`;
+
+references = `
+1. Roach, P. English Phonetics and Phonology.
+2. Daniel Jones English Pronouncing Dictionary.
+3. WAEC English Language Syllabus.
+`;
+}
+
+// ESSAY TOPICS
+
+else if (
+lowerTopic.includes("essay") ||
+lowerTopic.includes("composition")
+) {
+
+objectives = `
+1. identify the features of the essay type.
+2. organise ideas logically for writing.
+3. construct a proper introduction and conclusion.
+4. apply correct paragraphing techniques.
+5. produce a well-structured composition.
+`;
+
+evaluation = `
+1. State two features of the essay type.
+2. Write a suitable introduction.
+3. Organise ideas into paragraphs.
+4. Identify common essay errors.
+5. Produce a short composition.
+`;
+
+assignment = `
+Write a full essay on a related topic using the correct structure.
+`;
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. WAEC English Language Syllabus.
+3. Sample essays and composition guide.
+`;
+}
+else if (
+lowerTopic.includes("speech writing") ||
+lowerTopic.includes("speech")
+) {
+
+resources = "Whiteboard, marker, sample speeches, speech outline chart, flashcards, projector, English textbook";
+
+objectives = `
+1. define speech writing.
+2. identify the features of speech writing.
+3. differentiate speech writing from other forms of writing.
+4. classify the major parts of a speech.
+5. construct a short speech using appropriate features.
+`;
+
+priorIdeas = `
+- Displays short extracts from speeches.
+- Asks students to identify occasions where speeches are delivered.
+- Guides students to recall speeches they have heard in school or public events.
+`;
+
+priorStudents = `
+- Read the speech extracts aloud.
+- Mention occasions where speeches are presented.
+- Share previous experiences of listening to speeches.
+`;
+
+exploration = `
+- Presents selected speech samples without first explaining the concept.
+- Guides students to observe how speakers greet audiences, introduce topics and conclude speeches.
+- Asks students to identify repeated features in the speech samples.
+- Guides students to observe the following features:
+  1. Appropriate salutation and audience recognition.
+  2. Clear introduction, body and conclusion.
+  3. Use of persuasive and audience-friendly language.
+  4. Use of rhetorical expressions and direct address.
+- Uses students’ observations to explain speech writing and its features.
+`;
+
+explorationStudents = `
+- Read selected speech samples in groups.
+- Identify common features found in the speeches.
+- Observe how the speakers address the audience.
+- Compare introductions and conclusions in different speech samples.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on the importance of speech writing.
+- Guides students to identify effective speech techniques.
+- Corrects wrong identification of speech features.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain the features observed in speech samples.
+- Give examples of speech situations.
+`;
+
+application = `
+- Guides students to prepare short speech outlines.
+- Gives students speech-writing exercises.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Construct short speech introductions.
+- Develop simple speech outlines.
+- Present short speeches orally.
+`;
+
+evaluation = `
+1. Define speech writing.
+2. Identify four features of speech writing.
+3. Differentiate speech writing from essay writing.
+4. State the major parts of a speech.
+5. Construct a short speech introduction.
+`;
+
+assignment = `
+Write a short speech on the topic: "The Importance of Discipline in School Life."
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("article writing") ||
+lowerTopic.includes("article")
+) {
+
+resources = "Whiteboard, marker, sample articles, article outline chart, newspapers, magazines, flashcards, English textbook";
+
+objectives = `
+1. define article writing.
+2. identify the features of article writing.
+3. differentiate article writing from speech writing.
+4. organise ideas into a suitable article structure.
+5. construct a short article using appropriate features.
+`;
+
+priorIdeas = `
+- Displays short article extracts from newspapers or magazines.
+- Asks students to identify where such writings are usually published.
+- Guides students to recall articles they have read in newspapers, magazines or online platforms.
+`;
+
+priorStudents = `
+- Read the article extracts silently or aloud.
+- Mention where articles are commonly published.
+- Share previous knowledge of article writing.
+`;
+
+exploration = `
+- Presents selected article samples without first explaining the concept.
+- Guides students to observe the title, introduction, body and conclusion.
+- Asks students to identify how ideas are arranged in paragraphs.
+- Guides students to observe the following features:
+  1. A clear and suitable title.
+  2. An introduction that presents the topic.
+  3. Well-developed paragraphs.
+  4. Logical arrangement of ideas.
+  5. A concluding paragraph that rounds off the discussion.
+- Uses students’ observations to explain article writing and its features.
+`;
+
+explorationStudents = `
+- Read selected article samples in groups.
+- Identify the title, introduction, body and conclusion.
+- Observe how the paragraphs are arranged.
+- Compare the features of different article samples.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on the purpose of article writing.
+- Guides students to identify effective article-writing techniques.
+- Corrects wrong identification of article features.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain the features observed in article samples.
+- Give examples of possible article topics.
+`;
+
+application = `
+- Guides students to prepare short article outlines.
+- Gives students article-writing exercises.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Construct suitable article titles.
+- Develop simple article outlines.
+- Write short introductory paragraphs.
+`;
+
+evaluation = `
+1. Define article writing.
+2. Identify four features of article writing.
+3. Differentiate article writing from speech writing.
+4. State the major parts of an article.
+5. Construct a suitable title and introduction for an article.
+`;
+
+assignment = `
+Write an article for publication in your school magazine on the topic: "Why Students Should Develop Good Reading Habits."
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("argumentative essay") ||
+lowerTopic.includes("argumentative")
+) {
+
+resources = "Whiteboard, marker, sample argumentative essays, essay outline chart, flashcards, debate cards, English textbook";
+
+objectives = `
+1. define argumentative essay.
+2. identify the features of argumentative essay writing.
+3. differentiate argumentative essay from other essay types.
+4. organise arguments logically for essay writing.
+5. construct a short argumentative essay using appropriate features.
+`;
+
+priorIdeas = `
+- Presents statements on controversial issues.
+- Asks students to state whether they agree or disagree with the statements.
+- Guides students to recall situations where people defend opinions with reasons.
+`;
+
+priorStudents = `
+- Respond to the controversial statements.
+- Give reasons for their opinions.
+- Share previous experiences of arguments or debates.
+`;
+
+exploration = `
+- Presents selected argumentative essay samples without first explaining the concept.
+- Guides students to observe how writers present arguments and supporting points.
+- Asks students to identify how opposing views are handled.
+- Guides students to observe the following features:
+  1. Clear statement of position.
+  2. Logical presentation of arguments.
+  3. Use of supporting evidence and examples.
+  4. Consideration of opposing views.
+  5. Persuasive conclusion.
+- Uses students’ observations to explain argumentative essay writing and its features.
+`;
+
+explorationStudents = `
+- Read selected argumentative essay samples in groups.
+- Identify the writer’s position on the issue.
+- Observe how arguments are supported with reasons and examples.
+- Compare different arguments presented in the essays.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on the importance of logical argument in essay writing.
+- Guides students to identify strong and weak arguments.
+- Corrects faulty argument presentation.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain why certain arguments are convincing.
+- Give examples of argumentative essay topics.
+`;
+
+application = `
+- Guides students to prepare argumentative essay outlines.
+- Gives students argumentative essay exercises.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Develop essay outlines.
+- Construct arguments supporting a given topic.
+- Write short argumentative paragraphs.
+`;
+
+evaluation = `
+1. Define argumentative essay.
+2. Identify four features of argumentative essay writing.
+3. Differentiate argumentative essay from narrative essay.
+4. State two characteristics of a strong argument.
+5. Construct a short argumentative introduction on a given topic.
+`;
+
+assignment = `
+Write an argumentative essay on the topic: "Students Should Be Allowed to Use Mobile Phones in School."
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("expository essay") ||
+lowerTopic.includes("expository")
+) {
+
+resources = "Whiteboard, marker, sample expository essays, essay outline chart, flashcards, explanatory passage samples, English textbook";
+
+objectives = `
+1. define expository essay.
+2. identify the features of expository essay writing.
+3. differentiate expository essay from argumentative essay.
+4. organise ideas logically for explanation.
+5. construct a short expository essay using appropriate features.
+`;
+
+priorIdeas = `
+- Presents a simple process or topic for explanation.
+- Asks students to explain how something works or why something happens.
+- Guides students to recall situations where they explain ideas clearly to others.
+`;
+
+priorStudents = `
+- Respond to the teacher’s questions.
+- Explain simple processes or ideas.
+- Share previous knowledge of explanatory writing.
+`;
+
+exploration = `
+- Presents selected expository essay samples without first explaining the concept.
+- Guides students to observe how the writer explains a topic clearly.
+- Asks students to identify facts, examples and explanations in the samples.
+- Guides students to observe the following features:
+  1. Clear explanation of a topic.
+  2. Logical arrangement of ideas.
+  3. Use of facts, examples and details.
+  4. Objective tone.
+  5. Clear introduction and conclusion.
+- Uses students’ observations to explain expository essay writing and its features.
+`;
+
+explorationStudents = `
+- Read selected expository essay samples in groups.
+- Identify the topic being explained.
+- Observe how facts and examples support the explanation.
+- Compare the organisation of ideas in the samples.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on the purpose of expository writing.
+- Guides students to identify effective explanatory techniques.
+- Corrects wrong assumptions about expository essay writing.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain the features observed in the samples.
+- Give examples of expository essay topics.
+`;
+
+application = `
+- Guides students to prepare expository essay outlines.
+- Gives students expository essay exercises.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Develop essay outlines.
+- Organise points logically.
+- Write short explanatory paragraphs.
+`;
+
+evaluation = `
+1. Define expository essay.
+2. Identify four features of expository essay writing.
+3. Differentiate expository essay from argumentative essay.
+4. State two qualities of a good explanation.
+5. Construct a short expository introduction on a given topic.
+`;
+
+assignment = `
+Write an expository essay on the topic: "The Importance of Cleanliness in the School Environment."
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("narrative essay") ||
+lowerTopic.includes("narrative")
+) {
+
+resources = "Whiteboard, marker, sample narrative essays, story outline chart, flashcards, picture prompts, English textbook";
+
+objectives = `
+1. define narrative essay.
+2. identify the features of narrative essay writing.
+3. differentiate narrative essay from expository essay.
+4. organise events in a logical sequence.
+5. construct a short narrative essay using appropriate features.
+`;
+
+priorIdeas = `
+- Displays picture prompts or short story openings.
+- Asks students to predict what may have happened before or after the event.
+- Guides students to recall personal stories or events they have narrated before.
+`;
+
+priorStudents = `
+- Observe the picture prompts or story openings.
+- Predict possible events.
+- Share previous experiences of storytelling.
+`;
+
+exploration = `
+- Presents selected narrative essay samples without first explaining the concept.
+- Guides students to observe how events are arranged from beginning to end.
+- Asks students to identify characters, setting, conflict and resolution.
+- Guides students to observe the following features:
+  1. Clear beginning, middle and ending.
+  2. Use of characters and setting.
+  3. Logical sequence of events.
+  4. Use of past tense and descriptive details.
+  5. A lesson, climax or resolution.
+- Uses students’ observations to explain narrative essay writing and its features.
+`;
+
+explorationStudents = `
+- Read selected narrative essay samples in groups.
+- Identify characters, setting and major events.
+- Arrange events in the order they occurred.
+- Compare how different stories begin and end.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on effective storytelling techniques.
+- Guides students to identify strong openings and interesting endings.
+- Corrects wrong arrangement of events.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain the features observed in the samples.
+- Give examples of possible narrative essay topics.
+`;
+
+application = `
+- Guides students to prepare narrative essay outlines.
+- Gives students narrative writing exercises.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Develop story outlines.
+- Arrange events logically.
+- Write short narrative paragraphs.
+`;
+
+evaluation = `
+1. Define narrative essay.
+2. Identify four features of narrative essay writing.
+3. Differentiate narrative essay from expository essay.
+4. State two elements of a good story.
+5. Construct a short opening paragraph for a narrative essay.
+`;
+
+assignment = `
+Write a narrative essay on the topic: "The Day I Will Never Forget."
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("summary") ||
+lowerTopic.includes("summary writing")
+) {
+
+resources = "Whiteboard, marker, comprehension passages, summary worksheets, highlighters, flashcards, English textbook";
+
+objectives = `
+1. define summary writing.
+2. identify the features of a good summary.
+3. differentiate main ideas from supporting details.
+4. organise points logically in summary form.
+5. construct a concise summary from a given passage.
+`;
+
+priorIdeas = `
+- Presents a short passage to the students.
+- Asks students to state the main idea of the passage in one sentence.
+- Guides students to recall situations where they retell information briefly.
+`;
+
+priorStudents = `
+- Read the short passage.
+- State the central idea in their own words.
+- Share previous knowledge about summarising information.
+`;
+
+exploration = `
+- Presents selected summary samples without first explaining the concept.
+- Guides students to compare the original passage with the shortened version.
+- Asks students to identify omitted details and retained key points.
+- Guides students to observe the following features:
+  1. Use of only main ideas.
+  2. Concise and clear expression.
+  3. Avoidance of unnecessary examples and repetition.
+  4. Logical arrangement of points.
+  5. Use of own words where necessary.
+- Uses students’ observations to explain summary writing and its features.
+`;
+
+explorationStudents = `
+- Read the original passage and the summary sample.
+- Identify the main ideas retained in the summary.
+- Compare the length of the original passage and the summary.
+- Observe how unnecessary details are omitted.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on the importance of concise writing.
+- Guides students to identify topic sentences and supporting details.
+- Corrects wrong selection of summary points.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain why certain details should be omitted.
+- Identify important points in selected passages.
+`;
+
+application = `
+- Gives students summary exercises using short passages.
+- Guides students to extract main points from passages.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Read passages carefully.
+- Extract main points.
+- Write short summaries using concise expressions.
+`;
+
+evaluation = `
+1. Define summary writing.
+2. Identify four features of a good summary.
+3. Differentiate between main ideas and supporting details.
+4. Extract key points from a short passage.
+5. Write a short summary from a given passage.
+`;
+
+assignment = `
+Read a newspaper article and write a concise summary of it in not more than one paragraph.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("comprehension") ||
+lowerTopic.includes("writer's purpose") ||
+lowerTopic.includes("writers purpose")
+) {
+
+resources = "Whiteboard, marker, comprehension passages, worksheets, flashcards, highlighters, English textbook";
+
+objectives = `
+1. identify the writer’s purpose in a given passage.
+2. explain clues that reveal the writer’s purpose.
+3. differentiate between informing, entertaining, persuading and describing.
+4. analyse passages for purpose and intention.
+5. construct responses based on textual evidence.
+`;
+
+priorIdeas = `
+- Presents short extracts with different purposes.
+- Asks students why writers produce different kinds of texts.
+- Guides students to recall passages they have read in books, newspapers or online.
+`;
+
+priorStudents = `
+- Read the short extracts.
+- Suggest reasons why the texts were written.
+- Share previous reading experiences.
+`;
+
+exploration = `
+- Presents selected comprehension passages without first stating the writer’s purpose.
+- Guides students to observe tone, language choice and supporting details.
+- Asks students to identify clues showing whether the writer wants to inform, persuade, entertain or describe.
+- Guides students to observe the following:
+  1. Informative passages present facts and explanations.
+  2. Persuasive passages attempt to influence opinions.
+  3. Entertaining passages aim to amuse readers.
+  4. Descriptive passages create vivid mental pictures.
+- Uses students’ observations to explain how writer’s purpose can be identified.
+`;
+
+explorationStudents = `
+- Read selected comprehension passages in groups.
+- Identify language clues in the passages.
+- Compare passages with different purposes.
+- Discuss possible intentions of the writers.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on how tone and diction reveal the writer’s purpose.
+- Guides students to justify their answers with textual evidence.
+- Corrects wrong interpretation of passages.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain the clues that reveal the writer’s purpose.
+- Support answers with examples from the passages.
+`;
+
+application = `
+- Gives students comprehension passages for analysis.
+- Guides students to identify the writer’s purpose in each passage.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Read passages carefully.
+- Identify the writer’s purpose.
+- Provide evidence supporting their answers.
+`;
+
+evaluation = `
+1. Identify the writer’s purpose in a selected passage.
+2. State two clues supporting the writer’s purpose.
+3. Differentiate between informative and persuasive writing.
+4. Analyse tone and diction in a short passage.
+5. Justify answers using textual evidence.
+`;
+
+assignment = `
+Read a newspaper article and explain the writer’s purpose with supporting evidence from the text.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+else if (
+lowerTopic.includes("main idea") ||
+lowerTopic.includes("central idea")
+) {
+
+resources = "Whiteboard, marker, comprehension passages, worksheets, highlighters, paragraph strips, English textbook";
+
+objectives = `
+1. identify the main idea in a given passage.
+2. differentiate the main idea from supporting details.
+3. locate topic sentences in selected paragraphs.
+4. summarise the central message of a passage.
+5. construct answers based on the main idea of a text.
+`;
+
+priorIdeas = `
+- Presents a short paragraph to the students.
+- Asks students to state what the paragraph is mainly about.
+- Guides students to recall previous lessons on topic sentences and paragraph meaning.
+`;
+
+priorStudents = `
+- Read the short paragraph.
+- Suggest what the paragraph is mainly about.
+- Share previous knowledge of topic sentences.
+`;
+
+exploration = `
+- Presents selected comprehension passages without first stating the main idea.
+- Guides students to identify repeated words, topic sentences and important details.
+- Asks students to separate the central point from supporting examples.
+- Guides students to observe the following:
+  1. The main idea is the central message of a paragraph or passage.
+  2. Supporting details explain, prove or illustrate the main idea.
+  3. The topic sentence often gives a clue to the main idea.
+  4. Repeated words and ideas can point to the central message.
+- Uses students’ observations to explain how to identify the main idea.
+`;
+
+explorationStudents = `
+- Read selected passages in groups.
+- Underline repeated words and important ideas.
+- Identify topic sentences where available.
+- Separate main ideas from supporting details.
+- Report their observations before the teacher gives formal clarification.
+`;
+
+discussion = `
+- Leads discussion on how main ideas control paragraph meaning.
+- Guides students to justify their answers with evidence from the passage.
+- Corrects wrong selection of supporting details as main ideas.
+`;
+
+discussionStudents = `
+- Participate in discussion.
+- Explain why selected ideas are central.
+- Support answers with details from the passage.
+`;
+
+application = `
+- Gives students comprehension passages for practice.
+- Guides students to identify the main idea in each paragraph.
+- Provides correction and feedback.
+`;
+
+applicationStudents = `
+- Read passages carefully.
+- Identify main ideas and supporting details.
+- Write short statements of central ideas.
+`;
+
+evaluation = `
+1. Identify the main idea in a selected paragraph.
+2. State two supporting details from a passage.
+3. Differentiate between main idea and supporting detail.
+4. Locate the topic sentence in a given paragraph.
+5. Summarise the central message of a short passage.
+`;
+
+assignment = `
+Read any short passage and write the main idea in one sentence. Add three supporting details from the passage.
+`;
+
+references = `
+1. New Oxford Secondary English Course for Senior Secondary Schools Book 1.
+2. Effective English for Senior Secondary Schools.
+3. WAEC English Language Syllabus.
+`;
+}
+
+// DEFAULT LESSONS
+
+else {
+
+objectives = `
+1. identify key ideas related to ${topic}.
+2. explain selected concepts connected to ${topic}.
+3. classify examples and non-examples of ${topic}.
+4. apply the lesson content to practical classroom tasks.
+5. construct correct responses based on the lesson.
+`;
+
+evaluation = `
+1. Identify two important ideas from ${topic}.
+2. Explain one major concept discussed.
+3. Classify two examples related to the topic.
+4. Apply one idea correctly.
+5. Construct one original response.
+`;
+
+assignment = `
+Write five examples related to ${topic} and explain each briefly.
+`;
+
+}
+  const lesson = `
+MODERN TEACHING APPROACH (MTA)
+
+Subject: ${subject}
+Topic: ${topic}
+Class: ${classLevel}
+Date: ${date}
+Time: ${time}
+Duration: ${duration}
+Instructional Resources: ${resources}
+
+Behavioural Objectives:
+
+By the end of the lesson, students should be able to:
+
+${objectives}
+
+Lesson Procedures:
+
+Step 1: Identification of Prior Ideas
+Mode: Individual
+
+Teacher's Activities:
+${priorIdeas}
+
+Students' Activities:
+${priorStudents}
+
+Step 2: Exploration
+Mode: Group
+
+Teacher's Activities:
+${exploration}
+
+Students' Activities:
+${explorationStudents}
+
+Step 3: Discussion
+Mode: Group
+
+Teacher's Activities:
+${discussion}
+
+Students' Activities:
+${discussionStudents}
+
+Step 4: Application
+Mode: Individual
+
+Teacher's Activities:
+${application}
+
+Students' Activities:
+${applicationStudents}
+
+Step 5: Evaluation
+Mode: Individual
+
+Teacher's Activities:
+- Assesses students using oral and written questions.
+- Reviews responses and provides feedback.
+
+Students' Activities:
+- Answer evaluation questions.
+- Submit responses.
+- Correct mistakes.
+
+Evaluation Questions:
+
+${evaluation}
+
+Assignment:
+
+${assignment}
+
+References:
+
+${references}
+`;
+
+  document.getElementById("output").textContent = lesson;
+}
+
+function copyLesson() {
+  const output = document.getElementById("output").innerText;
+
+  navigator.clipboard.writeText(output);
+
+  alert("Lesson plan copied successfully!");
+}
+function clearOutput() {
+  document.getElementById("output").textContent = "Your lesson plan will appear here...";
+}
+</script>
+
+</body>
+</html>
